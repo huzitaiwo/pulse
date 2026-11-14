@@ -190,3 +190,15 @@ export async function getActivity() {
     return { id: d.id, ...a, group, minutesAgo: (now.getTime() - t) / 60000 };
   });
 }
+
+/* Expected: workspaces/{workspaceId}.paidTrend ({ dir, pct }) and collection workspaces/{workspaceId}/invoices/{invoiceId} (same shape as data/mock/billing.js) */
+export async function getBilling() {
+  const { workspaceId, workspace } = await load();
+  const snap = await getDocs(
+    collection(db, "workspaces", workspaceId, "invoices"),
+  );
+  return {
+    paidTrend: workspace.paidTrend ?? { dir: "up", pct: 0 },
+    invoices: snap.docs.map((d) => ({ id: d.id, ...d.data() })),
+  };
+}

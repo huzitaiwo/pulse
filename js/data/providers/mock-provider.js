@@ -8,6 +8,7 @@ import { events } from "../mock/calendar.js";
 import { team } from "../mock/team.js";
 import { reports } from "../mock/reports.js";
 import { activity } from "../mock/activity.js";
+import { billing } from "../mock/billing.js";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const demoState = () => new URLSearchParams(location.search).get("state");
@@ -95,4 +96,9 @@ export async function getReports() {
 export async function getActivity() {
   await simulate();
   return structuredClone(activity);
+}
+
+export async function getBilling() {
+  await simulate();
+  return structuredClone(billing);
 }

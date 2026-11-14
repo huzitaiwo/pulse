@@ -1,0 +1,48 @@
+/* Billing page only. Table, badge and stat styles are shared. */
+.invoices {
+  margin-top: var(--space-4);
+}
+.invoices__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+}
+.invoices .table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.invoices .data-table thead th {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+}
+.invoices .data-table td,
+.invoices .data-table tbody th {
+  padding-block: 1.25rem;
+}
+.invoices .data-table th:first-child,
+.invoices .data-table td:first-child {
+  padding-left: 1.25rem;
+}
+.invoices .data-table th:last-child,
+.invoices .data-table td:last-child {
+  padding-right: 1.25rem;
+}
+
+.invoice-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-brand-ink);
+}
+.amount {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.invoices .state-panel {
+  padding-block: 2.5rem;
+}
