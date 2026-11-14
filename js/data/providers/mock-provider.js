@@ -7,6 +7,7 @@ import { tasks, DEMO_TODAY } from "../mock/tasks.js";
 import { events } from "../mock/calendar.js";
 import { team } from "../mock/team.js";
 import { reports } from "../mock/reports.js";
+import { activity } from "../mock/activity.js";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const demoState = () => new URLSearchParams(location.search).get("state");
@@ -89,4 +90,9 @@ export async function getReports() {
   await simulate();
   const updatedAt = new Date().toISOString();
   return structuredClone(reports).map((r) => ({ ...r, updatedAt }));
+}
+
+export async function getActivity() {
+  await simulate();
+  return structuredClone(activity);
 }

@@ -10,6 +10,7 @@ const ROUTES = {
   "/calendar": () => import("./pages/calendar.js"),
   "/team": () => import("./pages/team.js"),
   "/reports": () => import("./pages/reports.js"),
+  "/activity": () => import("./pages/activity.js"),
 };
 
 export function startRouter({ outlet, session, onNavigate }) {

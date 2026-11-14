@@ -3,6 +3,9 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
+  orderBy,
+  query,
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -157,4 +160,33 @@ export async function getReports() {
     collection(db, "workspaces", workspaceId, "reports"),
   );
   return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+}
+
+/* Expected collection: workspaces/{workspaceId}/activity/{id} with { actor, verb, target, href, type, tone, createdAt (Timestamp) } */
+export async function getActivity() {
+  const { workspaceId } = await load();
+  const snap = await getDocs(
+    query(
+      collection(db, "workspaces", workspaceId, "activity"),
+      orderBy("createdAt", "desc"),
+      limit(50),
+    ),
+  );
+  const now = new Date();
+  const startOfToday = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate(),
+  ).getTime();
+  return snap.docs.map((d) => {
+    const a = d.data();
+    const t = a.createdAt.toMillis();
+    const group =
+      t >= startOfToday
+        ? "today"
+        : t >= startOfToday - 86400000
+          ? "yesterday"
+          : "earlier";
+    return { id: d.id, ...a, group, minutesAgo: (now.getTime() - t) / 60000 };
+  });
 }

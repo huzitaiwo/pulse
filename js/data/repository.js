@@ -27,4 +27,5 @@ export const repository = {
   updateMemberStatus: async (id, status) =>
     (await provider()).updateMemberStatus(id, status),
   getReports: async () => (await provider()).getReports(),
+  getActivity: async () => (await provider()).getActivity(),
 };
