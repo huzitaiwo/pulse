@@ -12,6 +12,7 @@ const ROUTES = {
   "/reports": () => import("./pages/reports.js"),
   "/activity": () => import("./pages/activity.js"),
   "/billing": () => import("./pages/billing.js"),
+  "/documents": () => import("./pages/documents.js"),
 };
 
 export function startRouter({ outlet, session, onNavigate }) {
