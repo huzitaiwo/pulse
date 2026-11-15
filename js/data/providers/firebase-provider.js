@@ -202,3 +202,9 @@ export async function getBilling() {
     invoices: snap.docs.map((d) => ({ id: d.id, ...d.data() })),
   };
 }
+
+/* Expected: workspaces/{workspaceId}.memberCount (number) */
+export async function getSettings() {
+  const { workspace } = await load();
+  return { memberCount: workspace.memberCount ?? 0 };
+}

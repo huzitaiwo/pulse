@@ -1,0 +1,94 @@
+/* Settings page only. */
+.settings-card {
+  max-width: 48.75rem;
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+}
+.settings-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-list > li + li {
+  border-top: 1px solid var(--color-border);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem;
+  transition: background var(--dur) var(--ease);
+}
+.settings-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+.settings-row .icon-chip {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.settings-row__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.settings-row__title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.settings-row__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.settings-row > .icon {
+  flex: none;
+  color: var(--color-text-muted);
+  transition:
+    transform var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.settings-row:hover > .icon {
+  color: var(--color-text);
+  transform: translateX(2px);
+}
+
+.cta-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(143, 125, 247, 0.12),
+      rgba(143, 125, 247, 0.02)
+    ),
+    var(--color-surface);
+}
+.cta-card__text {
+  max-width: 36rem;
+}
+.cta-card__text > .icon {
+  margin-bottom: 0.75rem;
+  color: var(--color-brand-ink);
+}
+.cta-card__title {
+  margin: 0.125rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.cta-card__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 700px) {
+  .cta-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cta-card .btn {
+    width: 100%;
+  }
+}

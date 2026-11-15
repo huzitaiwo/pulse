@@ -102,3 +102,8 @@ export async function getBilling() {
   await simulate();
   return structuredClone(billing);
 }
+
+export async function getSettings() {
+  await simulate();
+  return { memberCount: 28 };
+}

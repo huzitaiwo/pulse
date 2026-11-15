@@ -29,4 +29,5 @@ export const repository = {
   getReports: async () => (await provider()).getReports(),
   getActivity: async () => (await provider()).getActivity(),
   getBilling: async () => (await provider()).getBilling(),
+  getSettings: async () => (await provider()).getSettings(),
 };

@@ -13,6 +13,7 @@ const ROUTES = {
   "/activity": () => import("./pages/activity.js"),
   "/billing": () => import("./pages/billing.js"),
   "/documents": () => import("./pages/documents.js"),
+  "/settings": () => import("./pages/settings.js"),
 };
 
 export function startRouter({ outlet, session, onNavigate }) {
@@ -22,7 +23,10 @@ export function startRouter({ outlet, session, onNavigate }) {
 
   async function resolve() {
     const path = (location.hash.slice(1) || "/overview").split("?")[0];
-    const nav = NAV_ITEMS.find((item) => item.path === path) ?? null;
+    const nav =
+      NAV_ITEMS.find(
+        (item) => path === item.path || path.startsWith(`${item.path}/`),
+      ) ?? null;
     const loader =
       ROUTES[path] ??
       (nav
